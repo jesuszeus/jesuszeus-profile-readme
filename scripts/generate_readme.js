@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Octokit } = require('@octokit/rest');
-const Canvas = require('canvas');
+const QuickChart = require('quickchart-js');
 
 const CONFIG_PATH = path.join(__dirname, '..', 'README.template.i18n.json');
 
@@ -35,36 +35,18 @@ function summarizeLangs(repos) {
 }
 
 async function renderLangChart(langSummary, outPath) {
-  const width = 800, height = 400;
-  const canvas = Canvas.createCanvas(width, height);
-  const ctx = canvas.getContext('2d');
-
-  // simple bar chart
-  ctx.fillStyle = '#0f1724';
-  ctx.fillRect(0, 0, width, height);
-  const total = langSummary.reduce((s, [,c])=>s+c, 0);
-  const barW = 60;
-  const gap = 20;
-  let x = 80;
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '18px Sans';
-  ctx.fillText('Top Languages', 20, 30);
-  let i = 0;
-  for (const [lang, count] of langSummary) {
-    const h = Math.max(20, (count / total) * 300);
-    ctx.fillStyle = ['#ef4444','#f97316','#facc15','#4ade80','#34d399','#60a5fa'][i%6];
-    ctx.fillRect(x, height - h - 50, barW, h);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(lang, x, height - 20);
-    ctx.fillText(count.toString(), x, height - h - 60);
-    x += barW + gap;
-    i++;
-  }
+  const labels = langSummary.map(l => l[0]);
+  const data = langSummary.map(l => l[1]);
+  const qc = new QuickChart();
+  qc.setConfig({
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'Repos', data }] },
+    options: { plugins: { legend: { display: false } } }
+  });
+  qc.setWidth(800).setHeight(400).setBackgroundColor('#0f1724');
+  const image = await qc.toBinary();
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  const out = fs.createWriteStream(outPath);
-  const stream = canvas.createPNGStream();
-  stream.pipe(out);
-  await new Promise(resolve => out.on('finish', resolve));
+  fs.writeFileSync(outPath, image);
 }
 
 function makeReadme(template, lang, data) {
@@ -101,6 +83,7 @@ async function main() {
   const readmeEn = makeReadme(template, 'en', data);
   fs.writeFileSync(path.join(outDir, 'README.md'), readme);
   fs.writeFileSync(path.join(outDir, 'README.en.md'), readmeEn);
+  fs.mkdirSync(path.join(outDir, 'data'), { recursive: true });
   fs.writeFileSync(path.join(outDir, 'data', 'repos-summary.json'), JSON.stringify(repos, null, 2));
   console.log('README and assets generated in', outDir);
 }

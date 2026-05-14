@@ -7,6 +7,6 @@
   },
   "dependencies": {
     "@octokit/rest": "^19.0.7",
-    "canvas": "^2.11.2"
+    "quickchart-js": "^3.1.3"
   }
 }
