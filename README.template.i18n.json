@@ -1,0 +1,26 @@
+{
+  "es": {
+    "header": "# Jesús José Valles Guerra (jesuszeus)\nDesarrollador de software · Portafolio de proyectos",
+    "intro": "Bienvenido a mi perfil de GitHub. Aquí encontrarás mis proyectos destacados, estadísticas de uso de tecnologías y mi actividad reciente.",
+    "contact": "Contacto",
+    "featured": "Proyectos Destacados",
+    "top_langs": "Lenguajes principales",
+    "activity": "Actividad (últimos 12 meses)",
+    "projects_section_intro": "A continuación se muestran los repositorios más relevantes detectados automáticamente (ordenados por estrellas y actividad).",
+    "view_en": "English",
+    "email_label": "Email",
+    "linkedin_label": "LinkedIn"
+  },
+  "en": {
+    "header": "# Jesús José Valles Guerra (jesuszeus)\nSoftware developer · Project portfolio",
+    "intro": "Welcome to my GitHub profile. Here you'll find my featured projects, technology usage stats and recent activity.",
+    "contact": "Contact",
+    "featured": "Featured Projects",
+    "top_langs": "Top Languages",
+    "activity": "Activity (last 12 months)",
+    "projects_section_intro": "Below are the most relevant repositories detected automatically (ordered by stars and activity).",
+    "view_en": "Español",
+    "email_label": "Email",
+    "linkedin_label": "LinkedIn"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+assets/
+data/
+preview/
+*.log
+dist/
+.env
